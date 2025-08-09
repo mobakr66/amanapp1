@@ -1,0 +1,63 @@
+<header class="header" >
+  <!-- Top Row -->
+  <div class="header-top">
+    <div class="menu-icon">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+    <div class="logo" routerLink="/">off-white</div>
+    <div class="header-icons">
+      <i class="fas fa-search"></i>
+      <div class="user-dropdown" (click)="toggleUserDropdown()">
+      <i class="fas fa-user"></i>
+      <div class="dropdown-menu" *ngIf="userDropdownOpen">
+   <button routerLink="/login">Login</button>
+   <button routerLink="/register">Register</button>
+      <button (click)="logout()" routerLink="/login">Logout</button>
+    </div>
+  </div>
+      <div class="header-cart" (click)="toggleCartDropdown()">
+        <i class="fa-solid fa-cart-shopping"></i>
+   <span class="badge">{{ totalItems }}</span>
+
+  <div class="cart-dropdown" [class.open]="dropdownOpen">
+    <ng-container *ngIf="cartItems.length; else emptyCart">
+      <div *ngFor="let item of cartItems" class="cart-item">
+        <span>{{ item.name }} (x{{ item.quantity }})</span>
+        <span>${{ item.price * item.quantity }}</span>
+        <button class="remove" (click)="removeFromCart(item.id)">✕</button>
+      </div>
+
+      <div class="cart-total">
+        <strong>Total: ${{ totalPrice }}</strong>
+      </div>
+
+      <a routerLink="/cart" class="view-cart">View Cart</a>
+    </ng-container>
+
+    <ng-template #emptyCart>
+      <p>Your cart is empty.</p>
+    </ng-template>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="header-nav">
+    <a routerLink="/sale">Sale</a>
+    <a href="/admin">admin</a>
+    <a routerLink="/men">Men</a>
+    <a routerLink="/women">Women</a>
+    <a routerLink="/children">Children</a>
+    <a routerLink="/brands">Brands</a>
+    <a routerLink="/about">About</a>
+    <a routerLink="/blog">Blog</a>
+    <a routerLink="/contact">Contact</a>
+  </nav>
+</header>
+
+
+
+
+

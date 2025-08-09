@@ -1,0 +1,35 @@
+<div class="hero-banner">
+  <div class="bg">
+    <h1 class="header">luxurios</h1>
+    <h2 class="subheader">stylish life</h2>
+    <p class="offers" routerLink="/sale">all time best <br>offers</p>
+    <span class="shop-now" routerLink="/products">shop now <br>save more</span>
+    <span class="bottom-right-text">celebrate individuality <br>with unique outfits</span>
+    <div class="hero-img">
+      <img src="Hero-Model-transparent.png" alt="hero-img">
+    </div>
+
+
+  </div>
+</div>
+<div class="new-arrival">
+  <div class="header2">
+    <h2>New Arrival</h2>
+    <a href="/products" class="view-all">View all</a>
+  </div>
+
+  <div class="carousel-wrapper">
+    <button class="arrow left" (click)="scrollLeft()">&#8249;</button>
+
+    <div #carousel class="product-list">
+      <div class="product" *ngFor="let product of products">
+        <img [src]="product.image" [alt]="product.name" />
+        <div class="product-name">{{ product.name }}</div>
+        <div class="product-price">${{ product.price }}</div>
+         <button (click)="addToCart(product)" class="adtc-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <button class="arrow right" (click)="scrollRight()">&#8250;</button>
+  </div>
+</div>

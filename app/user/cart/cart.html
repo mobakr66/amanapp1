@@ -1,0 +1,33 @@
+<h2>Your Shopping Cart</h2>
+
+<div *ngIf="cartItems.length; else emptyCart">
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cartItems">
+        <td>{{ item.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.price * item.quantity }}</td>
+        <td><button (click)="removeItem(item.id)">✕</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="total">
+    <strong>Total: ${{ total }}</strong>
+  </div>
+
+  <button class="checkout">Checkout</button>
+  <button class="clear" (click)="clearCart()">Clear Cart</button>
+</div>
+
+<ng-template #emptyCart>
+  <p>Your cart is empty.</p>
+</ng-template>

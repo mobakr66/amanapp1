@@ -1,0 +1,12 @@
+<div class="men-products">
+  <h2>Men's Products</h2>
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let product of menProducts">
+      <img [src]="product.image" alt="{{ product.name }}" />
+      <h3>{{ product.name }}</h3>
+      <!-- <p>{{ <product class="price"></product> }}</p> -->
+      <button>Add to Cart</button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,35 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+button {
+  padding: 6px 10px;
+  border: none;
+  background: red;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.total {
+  margin-top: 20px;
+  font-size: 18px;
+  text-align: right;
+}
+
+.checkout {
+  background: green;
+  margin-right: 10px;
+}
+
+.clear {
+  background: gray;
+}

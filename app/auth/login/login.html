@@ -1,0 +1,37 @@
+<div class="login-container">
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" class="login-form">
+
+    <h2>Login</h2>
+
+    <div class="form-group">
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        placeholder="Email"
+        #emailRef="ngModel"
+      />
+      <div *ngIf="emailRef.invalid && emailRef.touched" class="error">
+        Valid email is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        minlength="6"
+        placeholder="Password"
+        #passRef="ngModel"
+      />
+      <div *ngIf="passRef.invalid && passRef.touched" class="error">
+        Password (min 6 characters) required.
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>
